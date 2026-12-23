@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "ampz",
+  "kind": "effect",
+  "style": "distortion",
+  "family": "Drive",
+  "tags": [
+    "amp-sim",
+    "cab-ir",
+    "guitar",
+    "tube",
+    "lo-fi",
+    "rotary",
+    "sound-design"
+  ],
+  "clap": [
+    "audio-effect",
+    "distortion",
+    "stereo"
+  ],
+  "vst3": "Fx|Distortion"
+}

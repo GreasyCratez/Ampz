@@ -1,0 +1,47 @@
+{
+  "name": "Ampz",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.0",
+  "sdk-version": "1.2",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Ampz",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Distortion",
+  "file32": "VST/ampz-arm32.so",
+  "file64": "VST/ampz-arm64.so",
+  "description": "Guitar amplifiers and loudspeaker cabinets for any sound on the MPC. Ten tube and transistor amps modelled from their circuits, ten classic cabinets and ten that never should have been one: Record Crate, Oil Drum, Gramophone, Fish Tank, Toy Robot. Two cabinets at once with a blend, one amp or two in stereo, a gate, dry mix, and a BENT page of circuit bends.",
+  "author": "GreasyCratez",
+  "url": "https://greasy.wtf/cratez",
+  "license": "MIT",
+  "shortName": "AMPZ",
+  "knobs": [
+    {
+      "parameter": 2,
+      "label": "Gain"
+    },
+    {
+      "parameter": 9,
+      "label": "Cabinet"
+    },
+    {
+      "parameter": 27,
+      "label": "Mix"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 1,
+      "label": "Amp"
+    },
+    {
+      "parameter": 7,
+      "label": "Treble"
+    },
+    {
+      "parameter": 12,
+      "label": "Wild"
+    }
+  ]
+}
