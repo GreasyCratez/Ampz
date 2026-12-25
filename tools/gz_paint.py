@@ -155,8 +155,14 @@ def ground(kind, colour, w=G.W * S, h=G.H * S, seed=12, edge=None):
 def header(im, d, page):
     gc_mark.stamp(im, 64 * S, int((G.HEADER_Y - 100 / gc_mark.ASPECT / 2) * S), 100 * S, ink(im, (64, 14, 164, 50), T["ink"]))
     x = 182 + text(d, 182, G.HEADER_Y - 1, panel.NAME.upper(), 31, T["ink"], "lm", 5.5, "black") + 20
-    d.line([x * S, (G.HEADER_Y - 14) * S, x * S, (G.HEADER_Y + 14) * S], fill=ink(im, (x - 4, 18, x + 4, 46), T["soft"]), width=int(1.4 * S))
-    end = x + 20 + text(d, x + 20, G.HEADER_Y, panel.SUBTITLE[page], 22, T["soft"], "lm", 0.4, "medium")
+    if page == "PLAY" and any(p[0] == "keymode" for p in panel.params):      # the KEYS buttons stand here (gz_keybar.py, drawn by the skin)
+        import gz_keybar
+        at = gz_keybar.label_x()
+        assert at - text(d, at, G.HEADER_Y, "KEYS", 22, T["ink"], "rm", 1.6) > x - 14, "no room for KEYS"
+        end = gz_keybar.layout()[0]
+    else:
+        d.line([x * S, (G.HEADER_Y - 14) * S, x * S, (G.HEADER_Y + 14) * S], fill=ink(im, (x - 4, 18, x + 4, 46), T["soft"]), width=int(1.4 * S))
+        end = x + 20 + text(d, x + 20, G.HEADER_Y, panel.SUBTITLE[page], 22, T["soft"], "lm", 0.4, "medium")
     w = text(d, G.W - 74, G.HEADER_Y, page, 22, T["ink"], "rm", 3.2)
     # a small plectrum before the page's name
     cx, cy, r = G.W - 74 - w - 26, G.HEADER_Y, 11

@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 
@@ -43,7 +44,16 @@ def tests():
     for src in sorted(Path("tests").glob("*_test.cpp")):
         exe = root / "build" / (src.stem + ext)
         run(*find_zig(), "c++", "-std=c++17", "-O2", "-I", sdk / "framework", "-I", "tests", "-o", exe, src)
-        run(exe, log=src.stem + ".log")
+        # its parts do not depend on each other: run them side by side
+        parts = [["basics"], ["hand"]] + [[p, str(k)] for p, n in (("programs", 4), ("random", 3)) for k in range(n)] if src.stem == "guitar_test" else [[]]
+        with ThreadPoolExecutor(max(2, (os.cpu_count() or 4) // 2)) as pool:
+            done = list(pool.map(lambda a: subprocess.run([str(exe), *a], stdout=subprocess.PIPE, stderr=subprocess.STDOUT), parts))
+        out = "".join("== %s\n%s" % (" ".join(p), r.stdout.decode(errors="replace")) for p, r in zip(parts, done))
+        Path("build", src.stem + ".log").write_text(out, encoding="utf-8")
+        bad = [" ".join(p) for p, r in zip(parts, done) if r.returncode]
+        print("   %d parts, failed: %s" % (len(parts), ", ".join(bad) or "none"), flush=True)
+        if bad:
+            sys.exit(out[-6000:])
 
 
 def main():

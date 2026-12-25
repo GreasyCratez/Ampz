@@ -12,7 +12,7 @@ import gz_contract as C  # noqa: E402
 import gz_amp_panel as AP  # noqa: E402
 from gz_contract import add, choice, col, page, params, pages, ref, whole  # noqa: E402,F401
 
-NAME, VERSION, UID = "Ampz", "0.1.0", "Ampz"
+NAME, VERSION, UID = "Ampz", "0.1.1", "Ampz"
 DESCRIPTION = (
     "Guitar amplifiers and loudspeaker cabinets for any sound on the MPC. Ten tube and transistor amps modelled from "
     "their circuits, ten classic cabinets and ten that never should have been one: Record Crate, Oil Drum, Gramophone, "

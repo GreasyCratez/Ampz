@@ -150,7 +150,7 @@ private:
         mpc::PluginInfo i;
         i.name = "Ampz"; i.vendor = "GreasyCratez"; i.isInstrument = false;
         i.uniqueId = MPC_FOURCC('A', 'm', 'p', 'z');
-        i.version = 1000;                                              // 0.1.0 = X*10000 + Y*1000 + Z*10
+        i.version = 1010;                                              // 0.1.1 = X*10000 + Y*1000 + Z*10
         i.numInputs = 2; i.numOutputs = 2; i.tailSamples = 22050;
         return i;
     }

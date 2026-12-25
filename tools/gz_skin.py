@@ -21,7 +21,7 @@ sdk = Path(os.getenv("MPC_SDK", here.parents[2]))
 sys.path.insert(0, str(sdk / "tools"))
 from gen_ui import (  # noqa: E402
     Obj, obj, entry, component_definition as comp, action, button_data, hit_button, HIT_IMAGE,
-    knob_filmstrip_data, overlay_component, knob_overlay_data, dump_json,
+    knob_filmstrip_data, overlay_component, knob_overlay_data, menu_overlay_data, dump_json,
 )
 import gz_geom as G  # noqa: E402
 import gz_paint  # noqa: E402  # prints the Greasy.wtf mark with gc_mark
@@ -365,6 +365,9 @@ def build_page(name):
     pictures(name)
     if name == "PLAY" and "d6" in ID:
         play_stage()
+    if name == "PLAY" and "keymode" in ID:
+        import gz_keybar
+        gz_keybar.place(globals())
     if name in ("STRUM", "PICK"):
         picture("light", asset("light16.png", lambda: light_strip(16, G.STEP_W)), 17, ID["stepnow"], G.GRID_X, G.HEAD_Y)
     if name == "SONG":

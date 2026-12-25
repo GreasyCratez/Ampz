@@ -429,7 +429,7 @@ public:
     void reset()
     {
         for (auto& h : hist_) h.clear();
-        std::memset(dl_, 0, sizeof dl_); std::memset(dr_, 0, sizeof dr_);
+        std::memset(dl_, 0, sizeof dl_); std::memset(dr_, 0, sizeof dr_); std::memset(room_, 0, sizeof room_);
         for (auto& b : low_) b.clear();
         for (auto& b : res_) b.clear();
         for (auto& b : tilt_) b.clear();
@@ -515,7 +515,7 @@ public:
             const float eR = 0.65f * tap(room_, 9.1f) + 0.55f * tap(room_, 16.7f) - 0.45f * tap(room_, 27.3f) + 0.33f * tap(room_, 41.9f);
             roomL_ += 0.35f * (eL - roomL_); roomR_ += 0.35f * (eR - roomR_);
             w2_ = (w2_ + 1) & (kRoom - 1);
-            room_[w2_] = x + 0.33f * (roomL_ - roomR_);
+            room_[w2_] = x + 0.2f * (roomL_ - roomR_);          // keep under 0.32: the loop howls at G4
             l += g * roomL_; r += g * roomR_;
         }
     }

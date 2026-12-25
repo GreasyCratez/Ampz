@@ -17,7 +17,7 @@ with Shift: Amp, Treble, Wild. Install it through the microSD card.
 
 ## Status (honest)
 
-- **0.1.0**, first release. Tested on an MPC Key 61 (MPC OS 3.11). Not tried on a 64-bit (Gen2) MPC or on an MPC Sample.
+- **0.1.1**. Tested on an MPC Key 61 (MPC OS 3.11). Not tried on a 64-bit (Gen2) MPC or on an MPC Sample.
 - The programs were written from how the engine works and levelled by measurement; expect to tune them by ear.
 - Tests (`tests/`): silence in gives silence out, Mix 0 is the untouched input, every program stays in range, random use at 44.1 / 48 / 96 kHz with blocks of 1 to 512, no memory allocation while playing. Host simulator: no failures.
 - CPU on the PC, one core: about 2.4 % with one amp. An MPC is several times slower; no figure from the hardware is claimed.
@@ -49,6 +49,7 @@ Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Supp
 
 ## Changes
 
+- **0.1.1** (2026-12-25): fixes a high whistle (a G, about 392 Hz) that could build up in the Air room while you play. The room rings a little less; everything else is unchanged.
 - **0.1.0** (2026-12-22): first release.
 
 ## Contact
